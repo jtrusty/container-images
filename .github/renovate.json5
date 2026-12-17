@@ -40,8 +40,9 @@
       allowedVersions: "<3.11",
     },
     {
-      // supergateway 4.x exits as soon as stdin closes, which in a container
-      // is immediately. Hold 3.x until 4.x can run without an open stdin.
+      // gbrain holds supergateway 3.x: 4.x exits as soon as stdin closes.
+      // mcp-rustfs runs 4.x, which keeps running with stdin on /dev/null.
+      matchFileNames: ["apps/mcp-gbrain/**"],
       matchPackageNames: ["supergateway"],
       allowedVersions: "<4",
     },
