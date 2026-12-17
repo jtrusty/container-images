@@ -1,0 +1,15 @@
+{
+  "port": 8080,
+  "logLevel": "none",
+  "healthEndpoint": "/healthz",
+  "mcpServers": {
+    "rustfs": {
+      "command": "/usr/local/bin/rustfs-mcp",
+      "args": [],
+      "path": "/",
+      "outputTransport": "streamableHttp",
+      "stateful": true,
+      "sessionTimeout": 600000
+    }
+  }
+}
