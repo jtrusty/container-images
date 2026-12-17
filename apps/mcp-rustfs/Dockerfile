@@ -10,6 +10,9 @@
 #   RUSTFS_MCP_DENIED_TOOLS=a,b, RUSTFS_MCP_ALLOWED_BUCKETS=a,b, RUST_LOG.
 # supergateway passes its environment to each rustfs-mcp it starts. rustfs-mcp
 # logs the access key masked and never the secret or session token.
+#
+# Run with RUSTFS_MCP_READ_ONLY=true, or deny presigned_url,presigned_post:
+# with temporary credentials, presign output carries the session token.
 
 # renovate: datasource=docker depName=docker.io/rustfs/mcp
 ARG VERSION=0.9.6
@@ -18,8 +21,9 @@ ARG DIGEST=sha256:d315229d2a019016a46a541ad69f8df751b2b35c5d01220f34c3681e41a0da
 FROM docker.io/rustfs/mcp:${VERSION}@${DIGEST} AS upstream
 
 # supergateway is pinned in its own lockfile rather than fetched at start.
-# 4.x exits when its stdin pipe closes, but a container started without stdin
-# (Kubernetes' default) gets /dev/null, which never closes, so 4.x is safe here.
+# 4.x exits when an attached stdin closes. A container started without stdin
+# (Kubernetes' default) gets /dev/null, which never closes; a pod must not set
+# `stdin: true`.
 FROM docker.io/oven/bun:1.4.2-slim@sha256:cb3bbbb08e13a4a2ff400f24c7a2a1d5efa83f6ef8544d52d95a519631e2fc61 AS supergateway
 COPY supergateway/package.json supergateway/bun.lock /opt/supergateway/
 RUN cd /opt/supergateway && bun install --frozen-lockfile --production
@@ -48,7 +52,7 @@ ENTRYPOINT ["/usr/bin/tini", "--"]
 # servers.json: one rustfs-mcp per MCP session (--stateful), reaped after
 # 10 minutes idle; Streamable HTTP at /mcp, health at /healthz, port 8080.
 # The stateless default would start one per request and never reap them.
-# supergateway's default info log level prints every MCP message, tool
-# results included; `--logLevel none` after the config hides them, and also
-# rustfs-mcp's own log lines.
+# Logging is off ("logLevel": "none"): at info, supergateway logs every MCP
+# message, tool results included. That also silences rustfs-mcp's own stderr.
+# To debug, append `--logLevel info` to this command or mount another config.
 CMD ["/nodejs/bin/node", "/opt/supergateway/node_modules/supergateway/dist/index.js", "--config", "/etc/supergateway/servers.json"]
