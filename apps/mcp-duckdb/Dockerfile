@@ -16,7 +16,7 @@ ARG DIGEST=41acb581d9bc04e427655ba5178b2c5c01f68cd2
 
 FROM ghcr.io/astral-sh/uv:0.12.17@sha256:10787c682e4184e4f290de1171fd4703dc63de99221f10fe1c99002ce7fa9acc AS uv
 
-FROM docker.io/library/python:3.14.8-slim@sha256:89fb7d3da20043c370643435258bdd7ab755d326d359001d02988ed15ae5219e AS build
+FROM docker.io/library/python:3.14.8-slim@sha256:fbecd461fc72d21b2143c6eaba25143738079154a6d0ea3da3aec724f50eed4a AS build
 ARG DIGEST
 COPY --from=uv /uv /usr/local/bin/uv
 ADD https://github.com/motherduckdb/mcp-server-motherduck.git#${DIGEST} /src
@@ -34,7 +34,7 @@ c = duckdb.connect(config={'extension_directory': '/opt/duckdb/extensions'}); \
 [c.load_extension(e) for e in ('httpfs', 'postgres', 'ducklake')]; \
 print(c.execute(\"select extension_name, extension_version from duckdb_extensions() where installed\").fetchall())"
 
-FROM docker.io/library/python:3.14.8-slim@sha256:89fb7d3da20043c370643435258bdd7ab755d326d359001d02988ed15ae5219e
+FROM docker.io/library/python:3.14.8-slim@sha256:fbecd461fc72d21b2143c6eaba25143738079154a6d0ea3da3aec724f50eed4a
 LABEL org.opencontainers.image.description="DuckDB MCP server (mcp-server-motherduck), built from source, with httpfs, postgres and ducklake extensions baked in"
 WORKDIR /app
 COPY --from=build /app/.venv /app/.venv
