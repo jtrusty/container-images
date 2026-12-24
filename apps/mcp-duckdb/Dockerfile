@@ -11,8 +11,8 @@
 # The extensions are built for the duckdb version this release pins.
 
 # renovate: datasource=github-tags depName=motherduckdb/mcp-server-motherduck
-ARG VERSION=v1.1.0
-ARG DIGEST=41acb581d9bc04e427655ba5178b2c5c01f68cd2
+ARG VERSION=v1.1.1
+ARG DIGEST=181ad176d09993b10d6aa6073810a30fe12623db
 
 FROM ghcr.io/astral-sh/uv:0.12.17@sha256:10787c682e4184e4f290de1171fd4703dc63de99221f10fe1c99002ce7fa9acc AS uv
 
