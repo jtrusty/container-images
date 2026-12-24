@@ -24,7 +24,7 @@ FROM ghcr.io/actions/actions-runner:${VERSION}@${DIGEST}
 LABEL org.opencontainers.image.description="Actions Runner Controller runner with Node, uv/Python, Go, kubectl and Playwright's Chromium libraries"
 
 # renovate: datasource=npm depName=playwright
-ARG PLAYWRIGHT_VERSION=1.63.0
+ARG PLAYWRIGHT_VERSION=1.66.1
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
 ARG KUBECTL_VERSION=v1.37.1
 ARG KUBECTL_SHA256=65691ff77eb6fa44c908b77a1082c9f092c3b9733b5cefabec0d1104890e21a8
