@@ -19,7 +19,7 @@ LABEL org.opencontainers.image.description="hermes-agent with the GitHub CLI and
 ARG GH_VERSION=2.108.0
 ARG GH_SHA256=09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e
 # renovate: datasource=github-releases depName=sheeki03/tirith
-ARG TIRITH_VERSION=0.4.2
+ARG TIRITH_VERSION=0.5.0
 ARG TIRITH_SHA256=efa6bf414a83dba385d4f13137e8677f850ced9102fe74ebb14c72f31df0dc77
 
 # Upstream already runs as root (its entrypoint drops privileges itself).
