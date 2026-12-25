@@ -5,8 +5,8 @@
 # runAsNonRoot can verify it, and the final stage carries no npm/yarn.
 
 # renovate: datasource=github-tags depName=Samik081/mcp-authentik
-ARG VERSION=v0.8.1
-ARG DIGEST=01e26e633491d8ab11496ee3eb2cb9ee56edb207
+ARG VERSION=v0.9.0
+ARG DIGEST=7f925b1319fad1ae52bcf59c997dbe331225d00c
 
 FROM docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS build
 ARG DIGEST
