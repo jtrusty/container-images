@@ -24,7 +24,7 @@ FROM docker.io/rustfs/mcp:${VERSION}@${DIGEST} AS upstream
 # 4.x exits when an attached stdin closes. A container started without stdin
 # (Kubernetes' default) gets /dev/null, which never closes; a pod must not set
 # `stdin: true`.
-FROM docker.io/oven/bun:1.4.2-slim@sha256:cb3bbbb08e13a4a2ff400f24c7a2a1d5efa83f6ef8544d52d95a519631e2fc61 AS supergateway
+FROM docker.io/oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d AS supergateway
 COPY supergateway/package.json supergateway/bun.lock /opt/supergateway/
 RUN cd /opt/supergateway && bun install --frozen-lockfile --production
 
