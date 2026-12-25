@@ -4,8 +4,8 @@
 # distroless static (CA certificates for the target's TLS, nonroot, no shell).
 
 # renovate: datasource=github-tags depName=cedricziel/truenas-mcp
-ARG VERSION=v0.4.2
-ARG DIGEST=cd66fba8b6b3547c8cf202a225bdafd416cc631d
+ARG VERSION=v0.6.0
+ARG DIGEST=8351b1fc944fe6fc002aee9edbf1f120d4839125
 
 FROM docker.io/library/golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS build
 ARG VERSION
