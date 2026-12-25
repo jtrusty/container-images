@@ -10,7 +10,7 @@
 ARG VERSION=v0.42.53.0
 ARG DIGEST=814258dda67945ffec9457a1e73980e947b7e462
 
-FROM docker.io/oven/bun:1.4.2-slim@sha256:cb3bbbb08e13a4a2ff400f24c7a2a1d5efa83f6ef8544d52d95a519631e2fc61 AS build
+FROM docker.io/oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d AS build
 ARG DIGEST
 ADD https://github.com/garrytan/gbrain.git#${DIGEST} /app
 WORKDIR /app
@@ -24,7 +24,7 @@ RUN bun install --frozen-lockfile --production --ignore-scripts
 COPY supergateway/package.json supergateway/bun.lock /opt/supergateway/
 RUN cd /opt/supergateway && bun install --frozen-lockfile --production
 
-FROM docker.io/oven/bun:1.4.2-slim@sha256:cb3bbbb08e13a4a2ff400f24c7a2a1d5efa83f6ef8544d52d95a519631e2fc61
+FROM docker.io/oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d
 LABEL org.opencontainers.image.description="gbrain built from source, served as an MCP server over HTTP by supergateway"
 # git: gbrain's source of truth is a git repository. procps: `gbrain serve`
 # uses ps to notice its parent exiting; without it the watchdog silently
