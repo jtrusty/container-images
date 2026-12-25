@@ -182,7 +182,7 @@ jobs:
       - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
         with:
           # Signatures are cosign 3 bundles; verifiers need cosign 3+.
-          cosign-release: v3.1.3
+          cosign-release: v3.1.7
       - name: Sign and verify
         env:
           IMAGE: ${{ steps.meta.outputs.image }}
