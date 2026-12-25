@@ -20,7 +20,7 @@ ARG GH_VERSION=2.108.0
 ARG GH_SHA256=09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e
 # renovate: datasource=github-releases depName=sheeki03/tirith
 ARG TIRITH_VERSION=0.5.0
-ARG TIRITH_SHA256=efa6bf414a83dba385d4f13137e8677f850ced9102fe74ebb14c72f31df0dc77
+ARG TIRITH_SHA256=e2a87b1fbb967e8d37bc9c3c19bcd97f7979c9253e2f600d9293fce4d86d07ce
 
 # Upstream already runs as root (its entrypoint drops privileges itself).
 USER root
