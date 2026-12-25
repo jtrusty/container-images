@@ -11,7 +11,7 @@ ARG DIGEST=db9cc15c0ed661f8ba7cb5aacb367e3e22131ef6
 
 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
-FROM docker.io/library/python:3.14.8-slim@sha256:fbecd461fc72d21b2143c6eaba25143738079154a6d0ea3da3aec724f50eed4a AS build
+FROM docker.io/library/python:3.15.3-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS build
 ARG VERSION
 ARG DIGEST
 COPY --from=uv /uv /usr/local/bin/uv
@@ -33,7 +33,7 @@ RUN v="${VERSION##*/}" \
  && SETUPTOOLS_SCM_PRETEND_VERSION="${v#v}" \
     uv sync --frozen --no-dev --no-editable --package unifi-network-mcp
 
-FROM docker.io/library/python:3.14.8-slim@sha256:fbecd461fc72d21b2143c6eaba25143738079154a6d0ea3da3aec724f50eed4a
+FROM docker.io/library/python:3.15.3-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
 LABEL org.opencontainers.image.description="UniFi Network MCP server, built from source"
 WORKDIR /app
 COPY --from=build /app/.venv /app/.venv
