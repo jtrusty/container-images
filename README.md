@@ -10,7 +10,6 @@ Container images built from source or thinly extended from vendor images, publis
 | `mcp-authentik` | authentik MCP server | source, `Samik081/mcp-authentik` |
 | `mcp-gbrain` | gbrain served as an MCP server over HTTP by supergateway; also runs the gbrain CLI | source, `garrytan/gbrain` |
 | `mcp-rustfs` | RustFS MCP server served over HTTP by supergateway | `COPY --from docker.io/rustfs/mcp` (binary, pinned by digest) |
-| `mcp-truenas` | TrueNAS MCP server | source, `cedricziel/truenas-mcp` |
 | `mcp-unifi` | UniFi Network MCP server | source, `sirkirby/unifi-network-mcp` |
 
 ## Why
