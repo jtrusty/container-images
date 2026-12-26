@@ -6,8 +6,8 @@
 # Upstream tags are per app (network/vX.Y.Z); the image tag is X.Y.Z.
 
 # renovate: datasource=github-tags depName=sirkirby/unifi-network-mcp versioning=regex:^network/v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)$
-ARG VERSION=network/v0.63.1
-ARG DIGEST=db9cc15c0ed661f8ba7cb5aacb367e3e22131ef6
+ARG VERSION=network/v0.64.0
+ARG DIGEST=022ba2d9678d1afd7d4a7795576af79009bd9473
 
 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
