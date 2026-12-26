@@ -26,7 +26,7 @@ LABEL org.opencontainers.image.description="Actions Runner Controller runner wit
 # renovate: datasource=npm depName=playwright
 ARG PLAYWRIGHT_VERSION=1.66.1
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
-ARG KUBECTL_VERSION=v1.37.1
+ARG KUBECTL_VERSION=v1.38.0
 ARG KUBECTL_SHA256=65691ff77eb6fa44c908b77a1082c9f092c3b9733b5cefabec0d1104890e21a8
 # Exact patch, so a rebuild can't silently change the interpreter.
 # renovate: datasource=python-version depName=python
