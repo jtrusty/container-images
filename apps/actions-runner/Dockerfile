@@ -4,7 +4,7 @@
 # - Node 24 with npm, and corepack enabled (pnpm/yarn shims, a pinned pnpm
 #   pre-downloaded), for JavaScript/TypeScript jobs
 # - uv, with a managed CPython 3.10 (exact patch pinned) preinstalled
-# - Go
+# - Go, with gcc and the C library headers that cgo and `go test -race` need
 # - kubectl, checksum-verified
 # - the system libraries Playwright's Chromium needs, so browser tests can
 #   run on self-hosted runners. Chromium itself is still downloaded per job
@@ -21,7 +21,7 @@ FROM docker.io/library/golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0
 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 FROM ghcr.io/actions/actions-runner:${VERSION}@${DIGEST}
-LABEL org.opencontainers.image.description="Actions Runner Controller runner with Node, uv/Python, Go, kubectl and Playwright's Chromium libraries"
+LABEL org.opencontainers.image.description="Actions Runner Controller runner with Node, uv/Python, Go, gcc, kubectl and Playwright's Chromium libraries"
 
 # renovate: datasource=npm depName=playwright
 ARG PLAYWRIGHT_VERSION=1.66.1
@@ -69,9 +69,9 @@ RUN curl -fsSLo /usr/local/bin/kubectl "https://dl.k8s.io/release/${KUBECTL_VERS
 
 # Playwright's Chromium system libraries, installed with the Node above, plus
 # libatomic, which prebuilt Node-ecosystem binaries (e.g. pnpm's standalone
-# build) link against.
+# build) link against, and the C compiler for Go's race detector.
 RUN npm_config_cache=/tmp/npm npx --yes "playwright@${PLAYWRIGHT_VERSION}" install-deps chromium \
- && apt-get install -y --no-install-recommends libatomic1 \
+ && apt-get install -y --no-install-recommends libatomic1 gcc libc6-dev \
  && rm -rf /var/lib/apt/lists/* /tmp/npm
 
 USER runner
@@ -81,5 +81,5 @@ USER runner
 ARG PNPM_VERSION=12.30.1
 RUN corepack install --global "pnpm@${PNPM_VERSION}" && pnpm --version
 # Everything must work for the unprivileged runner user, not just root.
-RUN node --version && go version && git --version && kubectl version --client \
+RUN node --version && go version && gcc --version && git --version && kubectl version --client \
  && uv python find "${PYTHON_VERSION}"
