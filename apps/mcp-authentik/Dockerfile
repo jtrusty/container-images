@@ -8,7 +8,7 @@
 ARG VERSION=v0.9.0
 ARG DIGEST=7f925b1319fad1ae52bcf59c997dbe331225d00c
 
-FROM docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS build
+FROM docker.io/library/node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 ARG DIGEST
 ADD --keep-git-dir=false https://github.com/Samik081/mcp-authentik.git#${DIGEST} /src
 WORKDIR /src
@@ -16,7 +16,7 @@ RUN npm ci \
  && npm run build \
  && npm prune --omit=dev
 
-FROM docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+FROM docker.io/library/node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
 LABEL org.opencontainers.image.description="authentik MCP server, built from source"
 ENV NODE_ENV=production \
     MCP_PORT=3000 \
